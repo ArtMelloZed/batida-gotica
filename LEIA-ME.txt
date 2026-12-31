@@ -1,0 +1,11 @@
+﻿BATIDA GÓTICA: INSTALADOR QUE SE ATUALIZA SOZINHO
+
+1) Precisa do Minecraft original (Java) com a sua conta. Se nunca jogou a 1.21.1, jogue uma vez e feche.
+2) Extraia este zip (botão direito, Extrair tudo) e abra INSTALAR.bat.
+3) Ele cria o atalho "Batida Gótica" na área de trabalho. Daqui para a frente, abra o jogo sempre por ele:
+   se tiver versão nova, ele baixa só o que mudou e abre o launcher.
+
+FICA COMO ESTÁ: seus mundos (com cópia de segurança antes de cada atualização), teclas, opções, shaders,
+texturas, ajustes do shader e os mods que você colocou por conta própria.
+O Windows pode avisar que não conhece o arquivo: "Mais informações" > "Executar assim mesmo".
+Quem hospeda o mundo precisa atualizar junto com todo mundo.
