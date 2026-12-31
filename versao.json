@@ -1,11 +1,11 @@
 {
- "versao": "8.18.1",
+ "versao": "8.18.2",
  "neoforge": "21.1.268",
  "neoforge_url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-installer.jar",
  "neoforge_sha256": "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff",
- "config_url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.1/configuracoes.zip",
- "config_sha256": "73f8a38d0b9249f7412d170b1f212bad1a76a989a0cf7e468c48ced2e15153eb",
- "script_url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.1/atualizar.ps1",
+ "config_url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.2/configuracoes.zip",
+ "config_sha256": "7193bf6ea70dad05aa71ff658df3e02e17e13c131ab218a0e92551423d65d8b7",
+ "script_url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.2/atualizar.ps1",
  "script_sha256": "a902069a40efda9e767bf1094212f87bd9b35e1b6d09c355a35445c6d9d23cf2",
  "arquivos": [
   {
@@ -87,6 +87,15 @@
    "url": "https://cdn.modrinth.com/data/JiOqfoFM/versions/bC302UUP/ExtendedAE-1.21-2.2.35-neoforge.jar",
    "ids": [
     "extendedae"
+   ]
+  },
+  {
+   "caminho": "mods/FluxNetworks-1.21.1-8.0.0.jar",
+   "sha256": "29e511b2d76f85bd247aa213a92bb059ecc037fcc3fed82baffcff97b638d3a6",
+   "tamanho": 535938,
+   "url": "https://mediafilez.forgecdn.net/files/6089/446/FluxNetworks-1.21.1-8.0.0.jar",
+   "ids": [
+    "fluxnetworks"
    ]
   },
   {
@@ -189,6 +198,15 @@
    ]
   },
   {
+   "caminho": "mods/Powah-6.2.10.jar",
+   "sha256": "0e604a7356111c1dd44a00ea42fc1aa960d9faeb978261349df1138fcee4d0b4",
+   "tamanho": 2737991,
+   "url": "https://cdn.modrinth.com/data/KZO4S4DO/versions/1prWLuga/Powah-6.2.10.jar",
+   "ids": [
+    "powah"
+   ]
+  },
+  {
    "caminho": "mods/Prism-1.21.1-neoforge-1.0.11.jar",
    "sha256": "b6a1e585416c48d7d9fa53fc12c67122ad1f3a6965202b51d4e2c643ffca61c2",
    "tamanho": 62031,
@@ -279,10 +297,10 @@
    ]
   },
   {
-   "caminho": "mods/batida-mortal-8.18.1.jar",
-   "sha256": "c15d56fc52823c3ab5028fd9fc27dd4d2da170c7562f9098fdb3efa5fcf93175",
-   "tamanho": 36999231,
-   "url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.1/batida-mortal-8.18.1.jar",
+   "caminho": "mods/batida-mortal-8.18.2.jar",
+   "sha256": "5740efd213dffad69b002d09c777c511b1fe4103dc49bd8500efb56a4a8eebc8",
+   "tamanho": 38016356,
+   "url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.2/batida-mortal-8.18.2.jar",
    "ids": [
     "batidamortal"
    ]
@@ -747,24 +765,6 @@
    "tamanho": 567670,
    "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
    "ids": []
-  },
-  {
-   "caminho": "mods/Powah-6.2.10.jar",
-   "sha256": "0e604a7356111c1dd44a00ea42fc1aa960d9faeb978261349df1138fcee4d0b4",
-   "tamanho": 2737991,
-   "url": "https://cdn.modrinth.com/data/KZO4S4DO/versions/1prWLuga/Powah-6.2.10.jar",
-   "ids": [
-    "powah"
-   ]
-  },
-  {
-   "caminho": "mods/FluxNetworks-1.21.1-8.0.0.jar",
-   "sha256": "29e511b2d76f85bd247aa213a92bb059ecc037fcc3fed82baffcff97b638d3a6",
-   "tamanho": 535938,
-   "url": "https://mediafilez.forgecdn.net/files/6089/446/FluxNetworks-1.21.1-8.0.0.jar",
-   "ids": [
-    "fluxnetworks"
-   ]
   }
  ]
 }
