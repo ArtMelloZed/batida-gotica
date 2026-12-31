@@ -4,9 +4,9 @@
  "neoforge_url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-installer.jar",
  "neoforge_sha256": "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff",
  "config_url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.1/configuracoes.zip",
- "config_sha256": "87da9e6da0d7831c385d6287de8761622a9562d62dab28a4fcba10b956cba2f7",
+ "config_sha256": "73f8a38d0b9249f7412d170b1f212bad1a76a989a0cf7e468c48ced2e15153eb",
  "script_url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.1/atualizar.ps1",
- "script_sha256": "9939de7ffe43eb8abebd0eef79b7aaa527ba1112d5df2859224cd1e7ba530b90",
+ "script_sha256": "a902069a40efda9e767bf1094212f87bd9b35e1b6d09c355a35445c6d9d23cf2",
  "arquivos": [
   {
    "caminho": "mods/AdvancedAE-1.6.12-1.21.1.jar",

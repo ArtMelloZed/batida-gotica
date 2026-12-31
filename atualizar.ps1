@@ -220,6 +220,18 @@ try {
     }
     # ficam as duas cópias de segurança mais novas que este programa fez
     Get-ChildItem -LiteralPath "$Destino\instancias\batida_backups" -Directory | Where-Object { $_.Name -match '^\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d$' } | Sort-Object Name -Descending | Select-Object -Skip 2 | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
+    # sobras do instalador antigo: fica só a última cópia dos mods; registros com mais de 7 dias saem. Mundos não entram.
+    $tirar = @(); $limite = (Get-Date).AddDays(-7); $livrou = 0
+    if (Test-Path -LiteralPath "$jogo\mods_antigos") {
+        $tirar += @(Get-ChildItem -LiteralPath "$jogo\mods_antigos" -Directory | Where-Object { $_.Name -match '^\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d$' } | Sort-Object Name -Descending | Select-Object -Skip 1)
+        $tirar += @(Get-ChildItem -LiteralPath "$jogo\mods_antigos" -File -Filter 'batida-mortal-*.jar')
+    }
+    foreach ($x in @(@('logs', '*.log.gz'), @('crash-reports', 'crash-*.txt'))) { if (Test-Path -LiteralPath "$jogo\$($x[0])") { $tirar += @(Get-ChildItem -LiteralPath "$jogo\$($x[0])" -File -Filter $x[1] | Where-Object { $_.LastWriteTime -lt $limite }) } }
+    foreach ($x in $tirar) {
+        $tam = if ($x.PSIsContainer) { (Get-ChildItem -LiteralPath $x.FullName -Recurse -File | Measure-Object Length -Sum).Sum } else { $x.Length }
+        try { Remove-Item -LiteralPath $x.FullName -Recurse -Force -Confirm:$false; $livrou += $tam } catch { }
+    }
+    if ($livrou -gt 1MB) { Passo ('Limpei sobras antigas: {0:N0} MB liberados.' -f ($livrou / 1MB)) }
     Remove-Item -LiteralPath $baixa -Recurse -Force -ErrorAction SilentlyContinue
     Write-Host ''; Write-Host "PRONTO! Batida Gótica $($m.versao) instalada." -ForegroundColor Green
     if ($daPessoa) { Write-Host "Mods seus que continuam: $($daPessoa -join ', '). Se o jogo não abrir, tire esses primeiro." }
