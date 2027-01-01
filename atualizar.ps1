@@ -41,7 +41,7 @@ function AbrirLauncher {
     else { Fechar 'Tudo certo. Abra o launcher do Minecraft e jogue pelo perfil "Batida Gótica".' 0 }
 }
 
-$desfazer = New-Object Collections.ArrayList
+$desfazer = New-Object Collections.ArrayList; $naoLimpar = $false
 try {
     Write-Host ''; Write-Host '  BATIDA GÓTICA' -ForegroundColor Magenta; Write-Host ''
     $perfis = @('launcher_profiles.json', 'launcher_profiles_microsoft_store.json') | ForEach-Object { Join-Path $Destino $_ } | Where-Object { Test-Path -LiteralPath $_ }
@@ -218,8 +218,28 @@ try {
         $s = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Batida Gótica.lnk'))
         $s.TargetPath = "$at\ATUALIZAR.bat"; $s.WorkingDirectory = $at; $s.Description = 'Atualiza e abre a Batida Gótica'; $s.Save()
     }
+    # antes de limpar: separa dentro de cada mundo as cópias antigas dos personagens (nada sai deste PC), para o /tumulo importar
+    if ($nova -and (Test-Path -LiteralPath "$jogo\saves")) {
+        $guardei = 0
+        foreach ($w in Get-ChildItem -LiteralPath "$jogo\saves" -Directory) {
+            if (-not (Test-Path -LiteralPath "$($w.FullName)\playerdata")) { continue }
+            $origens = @(, @("antes_$data", "$($w.FullName)\playerdata"))
+            foreach ($b in Get-ChildItem -LiteralPath "$Destino\instancias\batida_backups" -Directory) {
+                if ($b.Name -ne $data -and $b.Name -match '^\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d$') { $origens += , @("backup_$($b.Name)", "$($b.FullName)\saves\$($w.Name)\playerdata") }
+            }
+            foreach ($o in $origens) {
+                $para = "$($w.FullName)\batida_recuperar\copias\$($o[0])"
+                try {
+                    if ((Test-Path -LiteralPath $para) -or -not (Test-Path -LiteralPath $o[1])) { continue }
+                    New-Item -ItemType Directory -Force -Path $para | Out-Null
+                    Get-ChildItem -LiteralPath $o[1] -File | Where-Object { $_.Name -match '^[0-9a-f-]{36}\.dat(_old)?$' } | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $para; $guardei++ }
+                } catch { Write-Host "Não separei a cópia $($o[0]): $($_.Exception.Message)" -ForegroundColor Yellow; $naoLimpar = $true }
+            }
+        }
+        if ($guardei) { Passo "Separei $guardei cópia(s) antigas de personagens, para recuperar itens perdidos." }
+    }
     # ficam as duas cópias de segurança mais novas que este programa fez
-    Get-ChildItem -LiteralPath "$Destino\instancias\batida_backups" -Directory | Where-Object { $_.Name -match '^\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d$' } | Sort-Object Name -Descending | Select-Object -Skip 2 | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
+    if (-not $naoLimpar) { Get-ChildItem -LiteralPath "$Destino\instancias\batida_backups" -Directory | Where-Object { $_.Name -match '^\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d$' } | Sort-Object Name -Descending | Select-Object -Skip 2 | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue } }
     # sobras do instalador antigo: fica só a última cópia dos mods; registros com mais de 7 dias saem. Mundos não entram.
     $tirar = @(); $limite = (Get-Date).AddDays(-7); $livrou = 0
     if (Test-Path -LiteralPath "$jogo\mods_antigos") {

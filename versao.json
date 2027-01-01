@@ -1,12 +1,12 @@
 {
- "versao": "8.18.2",
+ "versao": "8.18.3",
  "neoforge": "21.1.268",
  "neoforge_url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-installer.jar",
  "neoforge_sha256": "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff",
- "config_url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.2/configuracoes.zip",
- "config_sha256": "54a4ea0a4e1809032adc680221bb8667cef2abc973b9ddb51e0cd79f57a1d959",
- "script_url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.2/atualizar.ps1",
- "script_sha256": "a902069a40efda9e767bf1094212f87bd9b35e1b6d09c355a35445c6d9d23cf2",
+ "config_url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.3/configuracoes.zip",
+ "config_sha256": "5b908730929faacc6698b3c63f8d9465ed743ec57ffde8a842c9f59b1325bde9",
+ "script_url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.3/atualizar.ps1",
+ "script_sha256": "e2d4956a755bf23538b61b5d2682b3a0036b1e026f44aea2ff83006737c790b9",
  "arquivos": [
   {
    "caminho": "mods/AdvancedAE-1.6.12-1.21.1.jar",
@@ -297,10 +297,10 @@
    ]
   },
   {
-   "caminho": "mods/batida-mortal-8.18.2.jar",
-   "sha256": "5686ddd56405d8a393b6cb9d2b6b38fbfe7932c0b36096da751b4dd5a4eb931d",
-   "tamanho": 38016434,
-   "url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.2/batida-mortal-8.18.2.jar",
+   "caminho": "mods/batida-mortal-8.18.3.jar",
+   "sha256": "48db3f4ce94801977d8c8aae0fcc7a1793d063c266a6cebb21a3a46ff4620b4f",
+   "tamanho": 38179814,
+   "url": "https://github.com/ArtMelloZed/batida-gotica/releases/download/v8.18.3/batida-mortal-8.18.3.jar",
    "ids": [
     "batidamortal"
    ]
